@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POMPOMPURIN — Dulce como Tú · Belencita</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300;1,700&family=Space+Grotesk:wght@300;400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--purin:#f5c842;--purin-d:#d4960e;--brown:#3d1f00;--cream:#fffdf5;--warm:#fff8e1;--blush:#ffd6b0;--red:#e85d2f;--ink:#1a1000;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Instrument Serif',serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+
+/* CUSTOM CURSOR */
+body{cursor:none;}
+.cursor{position:fixed;width:20px;height:20px;background:var(--purin);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,width 0.2s,height 0.2s;mix-blend-mode:multiply;}
+.cursor-ring{position:fixed;width:40px;height:40px;border:2px solid var(--purin-d);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.15s ease;opacity:0.5;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:5000;background:var(--cream);border-bottom:2px solid var(--purin);padding:0 2.5rem;height:58px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:900;color:var(--brown);text-decoration:none;letter-spacing:1px;}
+.nav-right{display:flex;gap:0;overflow-x:auto;}
+.nav-right a{font-family:'Space Grotesk',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--brown);text-decoration:none;padding:0 1rem;border-right:1px solid #e8d88a;white-space:nowrap;height:58px;display:flex;align-items:center;transition:all 0.2s;opacity:0.6;}
+.nav-right a:hover{opacity:1;background:var(--warm);}
+.nav-right a:first-child{border-left:1px solid #e8d88a;}
+
+/* HERO - big golden */
+.hero{min-height:100vh;padding-top:58px;display:grid;grid-template-rows:1fr;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--warm) 0%,var(--cream) 60%);}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 58px);}
+
+.hero-text-side{display:flex;flex-direction:column;justify-content:center;padding:5rem 4rem;position:relative;}
+.hero-eyebrow{font-family:'Space Grotesk',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--purin-d);margin-bottom:2rem;}
+.hero-h1{font-family:'Fraunces',serif;font-size:clamp(4rem,8vw,8rem);font-weight:900;line-height:0.9;color:var(--brown);margin-bottom:3rem;}
+.hero-h1 .gold{color:var(--purin-d);}
+.hero-h1 .light{font-weight:300;font-style:italic;color:#a07030;}
+.hero-para{font-size:1.1rem;font-style:italic;line-height:1.9;color:#7a5020;max-width:440px;padding-left:1.5rem;border-left:3px solid var(--purin);}
+
+.hero-art-side{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+/* Big decorative circles */
+.hero-art-side::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,#f5c842 0%,transparent 70%);opacity:0.25;top:50%;left:50%;transform:translate(-50%,-50%);}
+
+/* PURIN SVG ILLUSTRATION - big and detailed */
+.purin-illustration{position:relative;z-index:2;animation:purinFloat 3s ease-in-out infinite;}
+@keyframes purinFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+
+/* GOLDEN BAND */
+.gold-band{background:var(--purin);padding:1.2rem 0;overflow:hidden;border-top:3px solid var(--purin-d);border-bottom:3px solid var(--purin-d);}
+.band-inner{display:flex;gap:2.5rem;animation:bandScroll 18s linear infinite;white-space:nowrap;}
+@keyframes bandScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.band-text{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:900;color:var(--brown);letter-spacing:3px;flex-shrink:0;}
+.band-dot{width:10px;height:10px;border-radius:50%;background:var(--brown);display:inline-block;margin:0 0.8rem;vertical-align:middle;opacity:0.4;}
+
+/* MUSIC PLAYER - warm golden */
+.player-section{background:var(--brown);padding:0;}
+.player-header{padding:2rem 3rem;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;}
+.player-title{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;color:var(--purin);letter-spacing:1px;}
+.player-sub{font-family:'Space Grotesk',sans-serif;font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,200,66,0.4);}
+.player-body{display:grid;grid-template-columns:1fr 320px;}
+.track-list{border-right:1px solid rgba(255,255,255,0.06);}
+.track-item{display:flex;align-items:center;gap:1.2rem;padding:1rem 2.5rem;border-bottom:1px solid rgba(255,255,255,0.05);cursor:pointer;transition:background 0.2s;}
+.track-item:hover{background:rgba(245,200,66,0.06);}
+.track-item.active{background:rgba(245,200,66,0.1);}
+.tnum{font-family:'Space Grotesk',sans-serif;font-size:0.68rem;color:rgba(245,200,66,0.3);min-width:22px;font-weight:700;}
+.tinfo{flex:1;}
+.tname{font-family:'Fraunces',serif;font-size:0.95rem;font-weight:700;color:var(--purin);}
+.tfrom{font-family:'Space Grotesk',sans-serif;font-size:0.58rem;letter-spacing:1px;color:rgba(245,200,66,0.35);margin-top:0.15rem;text-transform:uppercase;}
+.tdur{font-family:'Space Grotesk',sans-serif;font-size:0.62rem;color:rgba(245,200,66,0.3);}
+.tbars{display:none;gap:2px;align-items:flex-end;height:14px;}
+.track-item.active .tbars{display:flex;}
+.track-item.active .tdur{display:none;}
+.tbar{width:3px;background:var(--purin);border-radius:2px;animation:tbarB ease-in-out infinite;}
+@keyframes tbarB{0%,100%{height:3px;}50%{height:13px;}}
+.pcontrols{padding:2rem;display:flex;flex-direction:column;gap:1.5rem;}
+.np-tag{font-family:'Space Grotesk',sans-serif;font-size:0.58rem;letter-spacing:3px;color:rgba(245,200,66,0.35);text-transform:uppercase;}
+.np-name{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:900;color:var(--purin);line-height:1;}
+.np-from{font-family:'Space Grotesk',sans-serif;font-size:0.58rem;color:rgba(245,200,66,0.35);letter-spacing:1px;text-transform:uppercase;margin-top:0.25rem;}
+.wform{display:flex;align-items:center;gap:2px;height:36px;}
+.wbar{width:3px;background:rgba(245,200,66,0.15);border-radius:3px;animation:wbA ease-in-out infinite;}
+.wbar.lit{background:var(--purin);}
+@keyframes wbA{0%,100%{transform:scaleY(0.2);}50%{transform:scaleY(1);}}
+.ctrls{display:flex;gap:0.8rem;align-items:center;}
+.cb{background:rgba(245,200,66,0.08);border:none;color:var(--purin);width:42px;height:42px;border-radius:50%;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;font-size:0.9rem;}
+.cb:hover{background:rgba(245,200,66,0.18);transform:scale(1.08);}
+.cb.main{width:54px;height:54px;font-size:1.2rem;background:var(--purin);color:var(--brown);}
+.cb.main:hover{transform:scale(1.1);}
+#ytplayer2{position:fixed;bottom:-200px;left:0;opacity:0;pointer-events:none;}
+
+/* WHY SECTION */
+.section{padding:6rem 3rem;border-top:2px solid var(--purin);}
+.s-label{font-family:'Space Grotesk',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--purin-d);margin-bottom:3rem;display:flex;align-items:center;gap:1.5rem;}
+.s-label::after{content:'';flex:1;height:2px;background:var(--purin);opacity:0.3;}
+
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--purin);border:2px solid var(--purin);}
+.card-item{background:var(--cream);padding:3rem 2.5rem;transition:all 0.3s;}
+.card-item:hover{background:var(--warm);}
+.card-big-num{font-family:'Fraunces',serif;font-size:6rem;font-weight:900;color:rgba(212,150,14,0.12);line-height:1;margin-bottom:0.5rem;}
+.card-title{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;color:var(--brown);margin-bottom:0.8rem;}
+.card-text{font-size:0.95rem;font-style:italic;line-height:1.9;color:#7a5020;}
+
+/* FACTS ROW */
+.facts-section{background:var(--purin);padding:4rem 3rem;}
+.facts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--purin-d);}
+.fact-item{background:var(--purin);padding:2.5rem 2rem;text-align:center;}
+.fact-num{font-family:'Fraunces',serif;font-size:3.5rem;font-weight:900;color:var(--brown);line-height:1;display:block;}
+.fact-label{font-family:'Space Grotesk',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(61,31,0,0.6);margin-top:0.5rem;}
+
+/* LETTER */
+.letter-section{background:var(--warm);padding:6rem 3rem;border-top:2px solid var(--purin);}
+.letter-card{max-width:720px;margin:0 auto;background:var(--cream);border:2px solid var(--purin);padding:4rem;position:relative;overflow:hidden;}
+.letter-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:var(--purin);opacity:0.08;}
+.lhead{display:flex;justify-content:space-between;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(212,150,14,0.3);}
+.lfrom{font-family:'Space Grotesk',sans-serif;font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--purin-d);}
+.ldate{font-family:'Space Grotesk',sans-serif;font-size:0.62rem;color:rgba(61,31,0,0.35);}
+.lsalute{font-family:'Fraunces',serif;font-size:2rem;font-weight:900;color:var(--brown);margin-bottom:2rem;}
+.lbody p{font-size:1.05rem;font-style:italic;line-height:2;color:#7a5020;margin-bottom:1.5rem;}
+.lbody p strong{color:var(--brown);font-style:normal;}
+.lsign{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:900;color:var(--purin-d);text-align:right;margin-top:2rem;}
+
+footer{background:var(--brown);padding:4rem 3rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.2rem;}
+.footer-big{font-family:'Fraunces',serif;font-size:clamp(1.2rem,3vw,2.2rem);font-weight:900;color:var(--purin);}
+.footer-small{font-family:'Space Grotesk',sans-serif;font-size:0.62rem;letter-spacing:2px;color:rgba(245,200,66,0.35);text-transform:uppercase;}
+.footer-nav{display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;}
+.footer-nav a{font-family:'Space Grotesk',sans-serif;font-size:0.6rem;letter-spacing:2px;color:rgba(245,200,66,0.35);text-decoration:none;text-transform:uppercase;transition:color 0.2s;}
+.footer-nav a:hover{color:var(--purin);}
+
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-art-side{height:60vw;}
+  .player-body{grid-template-columns:1fr;}
+  .cards-grid,.facts-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">MI PEQUEÑA POMPOMPURIN</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text-side">
+      <h1 class="hero-h1">
+        <span class="light">dulce</span><br>
+        <span class="gold">como el</span><br>
+        <span class="light">pudding</span><br>
+      </h1>
+      <p>Sin duda eres mi Pompompurin personal.</p> 
+      <br>
+      <p class="hero-para">Pompompurin te representa perfectamente: adorable sin esfuerzo, el favorito de todos, dorado y cálido como el sol. Exactamente como tú mi Nicky.</p>
+    </div>
+    <div class="hero-art-side">
+      <div class="purin-illustration">
+        <img src="https://www.pngmart.com/files/23/Pompompurin-PNG-Free-Download.png" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-band">
+  <div class="band-inner">
+    <span class="band-text">DULCE</span><span class="band-dot"></span><span class="band-text">ADORABLE</span><span class="band-dot"></span><span class="band-text">MI FAVORITA</span><span class="band-dot"></span><span class="band-text">POMPOMPURIN</span><span class="band-dot"></span><span class="band-text">BELENCITA</span><span class="band-dot"></span><span class="band-text">GOLDEN</span><span class="band-dot"></span><span class="band-text">KAWAII</span><span class="band-dot"></span><span class="band-text">DULCE</span><span class="band-dot"></span><span class="band-text">ADORABLE</span><span class="band-dot"></span><span class="band-text">MI FAVORITA</span><span class="band-dot"></span><span class="band-text">POMPOMPURIN</span><span class="band-dot"></span><span class="band-text">BELENCITA</span><span class="band-dot"></span><span class="band-text">GOLDEN</span><span class="band-dot"></span><span class="band-text">KAWAII</span><span class="band-dot"></span>
+  </div>
+</div>
+
+<!-- MUSIC PLAYER -->
+<section class="player-section">
+  <div class="player-header">
+    <div><div class="player-title">Música Dulce — Sanrio Vibes</div><div class="player-sub">Melodías kawaii para Belencita · Haz clic para reproducir</div></div>
+    <div style="font-family:'Space Grotesk',sans-serif;font-size:0.58rem;color:rgba(245,200,66,0.3);letter-spacing:2px;text-transform:uppercase;">Para mi Belencita</div>
+  </div>
+  <div class="player-body">
+    <div class="track-list" id="trackList2"></div>
+    <div class="pcontrols">
+      <div><div class="np-tag">Reproduciendo ahora</div><div class="np-name" id="npName2">—</div><div class="np-from" id="npFrom2">—</div></div>
+      <div class="wform" id="wform2"></div>
+      <div class="ctrls">
+        <button class="cb" onclick="prevT2()">&#9664;&#9664;</button>
+        <button class="cb main" id="pb2" onclick="toggleP2()">&#9654;</button>
+        <button class="cb" onclick="nextT2()">&#9654;&#9654;</button>
+      </div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:0.58rem;color:rgba(245,200,66,0.3);line-height:2;letter-spacing:1px;text-transform:uppercase;">Sanrio Soundtrack<br>Para Belencita<br>2do Aniversario</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY SECTION -->
+<section class="section" style="background:var(--cream);">
+  <div class="s-label">Por qué Belencita es Pompompurin</div>
+  <div class="cards-grid">
+    <div class="card-item"><div class="card-big-num">01</div><div class="card-title">Dorada por Dentro y por Fuera</div><div class="card-text">El amarillo de Pompompurin no es casual — es el color del sol, de la miel, de todo lo cálido. Y tú tienes exactamente esa energía: entras a un lugar y lo iluminas todo sin ni siquiera intentarlo.</div></div>
+    <div class="card-item"><div class="card-big-num">02</div><div class="card-title">Eternamente Adorable</div><div class="card-text">Pompompurin es adorable sin esfuerzo. Así como tú: no necesitas hacer nada especial para ser la persona más tierna del cuarto. Es solo quien eres, y eso es absolutamente irresistible.</div></div>
+    <div class="card-item"><div class="card-big-num">03</div><div class="card-title">La Favorita de Todos</div><div class="card-text">En cada ranking de Sanrio, Pompompurin siempre está entre los primeros. En mi ranking personal, tú estás siempre en el lugar número uno. Sin competencia. Sin discusión.</div></div>
+    <div class="card-item"><div class="card-big-num">04</div><div class="card-title">Dulce Sin Límite</div><div class="card-text">Pompompurin es dulce de principio a fin. Y tú, Mi pequeña pompompurin, mi Nini, eres la persona más dulce que he conocido. Esa dulzura genuina que viene del corazón y que no se puede fingir.</div></div>
+    <div class="card-item"><div class="card-big-num">05</div><div class="card-title">Siempre con Estilo Propio</div><div class="card-text">La boina marrón de Pompompurin es icónica. Así como tú tienes ese estilo único e inconfundible que te distingue de todos. No sigues modas — tú las inspiras.</div></div>
+    <div class="card-item"><div class="card-big-num">06</div><div class="card-title">Trae Alegría a Todos</div><div class="card-text">El solo ver a Pompompurin hace sonreír. Exactamente igual que cuando te veo a ti: automáticamente me alegra el día. Eres mi Pompompurin personal e irrepetible.</div></div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<div class="facts-section">
+  <div class="facts-grid">
+    <div class="fact-item"><span class="fact-num">100%</span><span class="fact-label">Igual de adorable</span></div>
+    <div class="fact-item"><span class="fact-num">∞</span><span class="fact-label">Veces más especial</span></div>
+    <div class="fact-item"><span class="fact-num">#1</span><span class="fact-label">En mi corazón</span></div>
+    <div class="fact-item"><span class="fact-num">2</span><span class="fact-label">Años juntos</span></div>
+  </div>
+</div>
+
+<!-- LETTER -->
+<section class="letter-section">
+  <div class="s-label">Una carta dorada para ti</div>
+  <div class="letter-card">
+    <div class="lhead"><div class="lfrom">Con amor desde mi corazón</div><div class="ldate">Nuestro 2do Aniversario</div></div>
+    <div class="lsalute">Mi Belencita Dorada,</div>
+    <div class="lbody">
+      <p>Cuando pienso en Pompompurin pienso inmediatamente en ti. No solo porque te encanta —que ya eso dice mucho de tu gusto impecable— sino porque <strong>tienes exactamente esa energía.</strong> Esa mezcla de ternura genuina, calidez natural y alegría contagiosa que hace que todo el mundo quiera estar cerca de ti.</p>
+      <p>Pompompurin no necesita hacer nada especial para ser adorado. Solo existir. Y tú tampoco. <strong>Tu presencia ya es suficiente</strong> para iluminar cualquier espacio, para hacer que un día ordinario se sienta especial, para recordarme por qué soy la persona más afortunada del mundo.</p>
+      <p>Gracias por ser tan tú, Mi pequeña pompompurin, mi Nini. Por ser dulce sin esfuerzo, tierna sin pretenderlo, especial sin buscarlo. <strong>Gracias por ser mi Pompompurin favorita</strong> en este universo que tiene millones, pero ninguno como tú.</p>
+    </div>
+    <div class="lsign">Tuyo siempre, con amor dorado</div>
+  </div>
+</section>
+
+<div id="ytplayer2"></div>
+
+<footer>
+  <div class="footer-big">ERES MÁS DULCE QUE CUALQUIER PUDDING DEL UNIVERSO</div>
+  <div class="footer-small">Mi pequeña pompompurin, mi Nini · Pompompurin · 2 años de amor · Para siempre</div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';},80);});
+document.querySelectorAll('a,button,.track-item').forEach(el=>{el.addEventListener('mouseenter',()=>{cursor.style.transform='translate(-50%,-50%) scale(2)';ring.style.transform='translate(-50%,-50%) scale(1.5)';});el.addEventListener('mouseleave',()=>{cursor.style.transform='translate(-50%,-50%) scale(1)';ring.style.transform='translate(-50%,-50%) scale(1)';});});
+
+// Tracks - Sanrio / kawaii / J-pop sweet
+const tracks2=[
+  {name:'Sanrio Boys Theme',from:'SANRIO × KAWAII VIBES',ytId:'YkgkThdzX-8',dur:'3:20'},
+  {name:'Happy Happy',from:'AKB48 × SANRIO',ytId:'ySFT3YsxMMs',dur:'3:45'},
+  {name:'Kawaii Song',from:'HATSUNE MIKU × VOCALOID',ytId:'4oIoYsxoDLE',dur:'4:02'},
+  {name:'Yume Yume',from:'SANRIO CHARACTERS OST',ytId:'RhEgDWA0s0A',dur:'3:33'},
+  {name:'Sweet Days',from:'POMPOMPURIN × FRIENDS',ytId:'XULUBg_ZcAU',dur:'3:15'},
+  {name:'Boy With Luv',from:'BTS — PARA BELENCITA',ytId:'XsX3ATc3FbA',dur:'3:49'},
+];
+let cur2=0,pl2=false,ytp2=null,ytok2=false;
+
+const tl2=document.getElementById('trackList2');
+tracks2.forEach((t,i)=>{
+  const d=document.createElement('div');
+  d.className='track-item'+(i===0?' active':'');
+  d.id='t2i'+i;
+  d.innerHTML=`<div class="tnum">${String(i+1).padStart(2,'0')}</div><div class="tinfo"><div class="tname">${t.name}</div><div class="tfrom">${t.from}</div></div><div class="tbars"><div class="tbar" style="animation-duration:.7s;height:4px"></div><div class="tbar" style="animation-duration:1.1s;animation-delay:.15s;height:4px"></div><div class="tbar" style="animation-duration:.85s;animation-delay:.3s;height:4px"></div></div><div class="tdur">${t.dur}</div>`;
+  d.addEventListener('click',()=>selT2(i));
+  tl2.appendChild(d);
+});
+if(tracks2.length){document.getElementById('npName2').textContent=tracks2[0].name;document.getElementById('npFrom2').textContent=tracks2[0].from;}
+
+const wf2=document.getElementById('wform2');
+for(let i=0;i<28;i++){const b=document.createElement('div');b.className='wbar'+(i<10?' lit':'');b.style.height=(8+Math.random()*26)+'px';b.style.animationDuration=(0.5+Math.random()*0.9)+'s';b.style.animationDelay=(Math.random()*0.6)+'s';wf2.appendChild(b);}
+
+// YT player 2 — separate instance
+const tag2=document.createElement('script');
+tag2.src='https://www.youtube.com/iframe_api';
+// Only add if not already added by nana page
+if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){document.head.appendChild(tag2);}
+
+window.onYouTubeIframeAPIReady=function(){
+  ytok2=true;
+  ytp2=new YT.Player('ytplayer2',{height:'1',width:'1',videoId:tracks2[0].ytId,playerVars:{autoplay:0,controls:0},events:{onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)nextT2();}}});
+};
+
+function selT2(i){
+  document.querySelectorAll('.track-item').forEach(e=>e.classList.remove('active'));
+  document.getElementById('t2i'+i).classList.add('active');
+  cur2=i;
+  document.getElementById('npName2').textContent=tracks2[i].name;
+  document.getElementById('npFrom2').textContent=tracks2[i].from;
+  if(ytok2&&ytp2&&ytp2.loadVideoById){ytp2.loadVideoById(tracks2[i].ytId);pl2=true;document.getElementById('pb2').innerHTML='&#9646;&#9646;';}
+}
+function toggleP2(){if(!ytok2||!ytp2)return;if(pl2){ytp2.pauseVideo();pl2=false;document.getElementById('pb2').innerHTML='&#9654;';}else{ytp2.playVideo();pl2=true;document.getElementById('pb2').innerHTML='&#9646;&#9646;';}}
+function nextT2(){selT2((cur2+1)%tracks2.length);}
+function prevT2(){selT2((cur2-1+tracks2.length)%tracks2.length);}
+</script>
+</body>
+</html>
